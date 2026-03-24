@@ -7,73 +7,107 @@
 <style>
   body {
     margin: 0;
-    padding: 0;
-    overflow: hidden;
     font-family: 'Georgia', serif;
-    background: radial-gradient(circle at top, #ff758c, #7a1c3d);
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffb199);
     color: white;
     text-align: center;
-  }
-
-  .container {
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 30px;
+    overflow-x: hidden;
   }
 
   h1 {
-    font-size: 3.5em;
-    animation: fadeIn 2s ease-in-out;
+    font-size: 3em;
+    margin-top: 30px;
   }
 
-  .message {
-    display: none;
-    font-size: 1.4em;
-    max-width: 750px;
+  /* BIG LOVE TEXT */
+  .love-text {
+    font-size: 4em;
+    font-weight: bold;
+    margin: 40px 20px;
+    color: #fff;
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ff4da6,
+      0 0 40px #ff4da6,
+      0 0 60px #ff1a75;
+    animation: glowPulse 2s infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    from {
+      text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff4da6,
+        0 0 40px #ff4da6;
+      transform: scale(1);
+    }
+    to {
+      text-shadow:
+        0 0 20px #fff,
+        0 0 30px #ff66b2,
+        0 0 60px #ff1a75;
+      transform: scale(1.05);
+    }
+  }
+
+  /* shimmer effect */
+  .love-text span {
+    background: linear-gradient(90deg, #fff, #ffd6eb, #fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200%; }
+    100% { background-position: 200%; }
+  }
+
+  .container {
+    max-width: 800px;
     margin: 20px auto;
-    line-height: 1.8;
-    animation: fadeIn 2s ease forwards;
+    padding: 20px;
   }
 
-  button {
-    margin-top: 25px;
-    padding: 14px 30px;
-    font-size: 1em;
-    border: none;
-    border-radius: 30px;
-    background: white;
-    color: #ff4b6e;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+  .message-box {
+    background: rgba(255, 255, 255, 0.15);
+    margin: 20px 0;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    font-size: 1.3em;
+    line-height: 1.7;
+    animation: fadeInUp 1.5s ease forwards;
   }
 
-  button:hover {
-    background: #ff4b6e;
-    color: white;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px);}
-    to { opacity: 1; transform: translateY(0);}
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* Floating hearts */
   .heart {
-    position: absolute;
-    color: rgba(255,255,255,0.7);
-    font-size: 20px;
-    animation: float 6s linear infinite;
+    position: fixed;
+    bottom: -10px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear infinite;
   }
 
-  @keyframes float {
+  @keyframes floatUp {
     0% {
-      transform: translateY(100vh) scale(1);
+      transform: translateY(0) scale(1);
       opacity: 1;
     }
     100% {
-      transform: translateY(-10vh) scale(1.5);
+      transform: translateY(-110vh) scale(1.5);
       opacity: 0;
     }
   }
@@ -82,56 +116,66 @@
 
 <body>
 
+<h1>Layla, My Love ❤️</h1>
+
+<div class="love-text">
+  <span>I LOVE YOU LAYLA</span>
+</div>
+
 <div class="container">
-  <h1>Layla, My Love ❤️</h1>
 
-  <button onclick="nextMessage()">Open My Heart 💌</button>
+  <div class="message-box">
+    Layla… you came into my life and changed everything. You turned ordinary days into something magical just by being in them.
+  </div>
 
-  <div class="message">Layla… from the moment I met you, something in me knew you were special. You’re not just someone I love—you are *the* one my heart feels at home with.</div>
+  <div class="message-box">
+    I love your smile, your energy, your presence… everything about you feels like home to me.
+  </div>
 
-  <div class="message">I love the way you smile, the way you laugh, the way you exist so effortlessly and still make my world feel extraordinary.</div>
+  <div class="message-box">
+    You are my peace when life gets loud, my happiness when I need it most, and my strength when I feel weak.
+  </div>
 
-  <div class="message">Layla, you are my peace in chaos, my light in darkness, and my happiness in ways I never thought were possible.</div>
+  <div class="message-box">
+    Every moment I spend with you becomes a memory I never want to lose. You make time feel so special.
+  </div>
 
-  <div class="message">Every second with you feels like a memory I want to keep forever. Even the smallest moments with you mean everything to me.</div>
+  <div class="message-box">
+    Layla, I would choose you over and over again. In every lifetime, in every world… it will always be you.
+  </div>
 
-  <div class="message">If I had to choose again, in every lifetime, in every universe… I would still choose you, Layla. Always you.</div>
+  <div class="message-box">
+    You’re not just someone I love… you’re the reason my heart feels full in a way I never knew was possible.
+  </div>
 
-  <div class="message">You’re not just in my heart… you *are* my heart. And I promise to protect what we have, no matter what.</div>
+  <div class="message-box">
+    I promise to stand by you, care for you, and love you in ways that words can’t fully explain.
+  </div>
 
-  <div class="message">Layla, I don’t just love you for today. I love you for all the tomorrows we haven’t lived yet.</div>
-
-  <div class="message">Forever with you still wouldn’t be enough… but it’s all I ever want. 💖</div>
+  <div class="message-box">
+    Forever with you doesn’t feel like enough… but it’s everything I will always want. I love you endlessly, Layla. 💖
+  </div>
 
 </div>
 
 <script>
-  let index = 0;
-  const messages = document.querySelectorAll(".message");
-
-  function nextMessage() {
-    if (index < messages.length) {
-      messages[index].style.display = "block";
-      index++;
-    }
-  }
-
-  // Floating hearts
   function createHeart() {
     const heart = document.createElement("div");
     heart.classList.add("heart");
     heart.innerHTML = "❤";
+
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 25 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 4 + 3) + "s";
+
     document.body.appendChild(heart);
 
     setTimeout(() => {
       heart.remove();
-    }, 6000);
+    }, 7000);
   }
 
-  setInterval(createHeart, 300);
+  setInterval(createHeart, 120); // EXTRA hearts 💕
 </script>
 
 </body>
